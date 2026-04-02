@@ -1,5 +1,6 @@
 mod console;
 mod repl;
+mod runtime;
 
 use std::env;
 use std::ptr;
@@ -39,6 +40,9 @@ fn main() {
 
     // Setup console object with log/error methods
     assert!(console::setup_console(cx, global_handle));
+
+    // Setup runtime APIs (setTimeout, process, etc.)
+    assert!(runtime::setup_runtime(cx, global_handle));
 
     let args: Vec<String> = env::args().collect();
 
